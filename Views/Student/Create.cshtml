@@ -1,0 +1,50 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+
+@model StudentViewModel
+
+<form asp-controller="Student" asp-action="create" method="post">
+
+
+@* <p>Create view page</p>
+
+<label for="name">Student Name</label>
+    <input type="text" name="StudentName" value="" id="name" maxlength="100" placeholder="Enter Student Name"/>
+<br/>
+
+<label for="email">Student Email</label>
+<input type="email" name="StudentEmail" value="" id="email" required placeholder="xyz@gmail.com"/>
+<br />
+
+<label for="contact">Student Contact</label>
+<input type="text" name="StudentPhone" value="" id="contact" maxlength="10" minlength="10"/>
+<br />
+
+<button type="submit">Save</button>
+<br /> *@
+
+
+    @Html.LabelFor(m => m.StudentName, new { @class = "col-sm-2 col-form-label" })
+    @Html.TextBoxFor(m => m.StudentName, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.StudentName, null, new { @class = "text-danger" })
+
+
+    <br/>
+
+    @Html.LabelFor(m => m.StudentEmail, new { @class = "col-sm-2 col-form-label" })
+    @Html.TextBoxFor(m => m.StudentEmail, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.StudentEmail, null, new { @class = "text-danger" })
+
+    <br/>
+
+    @Html.LabelFor(m => m.StudentPhone, new { @class = "col-sm-2 col-form-label" })
+    @Html.TextBoxFor(m => m.StudentPhone, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.StudentPhone, null, new { @class = "text-danger" })
+
+    <br/>
+    <button type="submit">Save</button>
+
+</form>

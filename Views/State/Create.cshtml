@@ -1,0 +1,35 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model StateViewModel
+<p>
+  state  Create view page
+</p>
+
+<form asp-controller="State" asp-action="Create" method="post">
+
+  @*   <label for="inputName">State</label>   
+    <input type="text" name="StateName" value="" id="inputName" maxlength="100" placeholder="Enter state" />
+    <label for="inputCode">Code</label>
+    <input type="text" name="Code" value="" id="inputCode" minlength="2" maxlength="2" />
+
+    <button type="submit">save</button> *@
+
+
+
+
+    @Html.LabelFor(m => m.StateName, new { @class = "col-sm-2 col-form-label" })
+    @Html.TextBoxFor(m => m.StateName, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.StateName, null,
+    new { @class = "text-danger" })
+
+    <br />
+
+    @Html.LabelFor(m => m.Code, new { @class = "col-sm-2 col-form-label" })
+    @Html.TextBoxFor(m => m.Code, new { @class = "form-control" })
+    @Html.ValidationMessageFor(m => m.Code, null, new { @class = "text-danger" })
+    <br />
+    <button type="submit">save</button>
+</form>

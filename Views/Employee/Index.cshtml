@@ -1,0 +1,53 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model IEnumerable<EmployeeViewModel>
+<p>From Employee view page</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>
+                Employee Id
+            </th>
+            <th>
+                Employee Name
+            </th>
+            <th>
+                Employee Email
+            </th>
+            <th>
+                Employee Department
+            </th>
+            <th>
+                Employee PhoneNo
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+            @foreach (var data in Model)
+            {
+        <tr>
+                <td>
+                    @data.Id
+                </td>
+                <td>
+                    @data.EmpName
+                </td>
+                <td>
+                    @data.EmpEmail
+                </td>
+
+                <td>
+                    @data.EmpDept
+                </td>
+                <td>
+                    @data.EmpPhoneNo
+                </td>
+        </tr>
+            }
+          
+    </tbody>
+</table>

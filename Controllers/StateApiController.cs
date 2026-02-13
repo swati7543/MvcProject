@@ -38,6 +38,18 @@ namespace MvcProject.Controllers
             return Ok(state);
         }
 
+        [HttpPost]
+        [Route("")]
+        public IActionResult Create([FromBody] CreateStateRequest request)
+        {
+            if(!ModelState.IsValid)
+            {
+                return BadRequest(ModelState);
+            }
+            bool result = _stateService.CreateState(request);
+            return Ok(result);
+        }
+
 
         [HttpPut]
         [Route("{id:int}")]
@@ -47,11 +59,7 @@ namespace MvcProject.Controllers
             {
                 return BadRequest(ModelState);
             }
-            
-
-
-
-            StateDto? state=_stateService.UpdateState(id,request);
+           StateDto? state=_stateService.UpdateState(id,request);
             if (state == null)
             {
                 return NotFound(); 
@@ -59,5 +67,43 @@ namespace MvcProject.Controllers
             return Ok(state);
         }
 
+
+        [HttpDelete]
+        [Route("{id:int}")]
+        public IActionResult Delete(int id)
+        {
+            if(!ModelState.IsValid)
+            {
+                return ValidationProblem(ModelState);
+            }
+
+
+            bool isDeleted = _stateService.DeleteState(id);
+            if (!isDeleted)
+            {
+                return NotFound(new { message = $"State with ID {id} not found or could not be deleted." });
+            }
+
+            return NoContent();
+
+        }
+
+        [HttpPatch]
+        [Route("toggle/{id:int}")]
+        public IActionResult IsActive(int id)
+        {
+            if (!ModelState.IsValid)
+            {
+                return ValidationProblem(ModelState);
+            }
+
+            bool isActivated = _stateService.ToggleStateActivation(id);
+            if (!isActivated)
+            {
+                return NotFound();
+            }
+            return Ok(new { message = "Status updated successfully" }); ;
+
+        }
     }
 }
